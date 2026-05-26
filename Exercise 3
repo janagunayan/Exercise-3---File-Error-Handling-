@@ -1,0 +1,34 @@
+try:
+    username = input("Enter Username: ")
+
+    if username == "":
+        raise ValueError("Username cannot be empty!")
+age = int(input("Enter Age: "))
+
+    if age <= 0:
+        raise ValueError("Age must be greater than 0!")
+
+    with open("users.txt", "a") as file:
+        file.write(f"{username} - {age}\n")
+      
+      print("\nUser saved successfully!")
+
+except ValueError as error:
+    print("\nError:", error)
+
+except Exception as e:
+    print("\nAn unexpected error occurred:", e)
+try:
+    print("\n===== SAVED USERS =====")
+
+    with open("users.txt", "r") as file:
+        users = file.readlines()
+
+        for user in users:
+            print(user.strip())
+
+except FileNotFoundError:
+    print("\nNo users saved yet.")
+
+finally:
+    print("\nSystem complete.")
